@@ -54,6 +54,11 @@ if __name__ == "__main__":
                 log_event("player_hit")
                 print("Game_over")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collide_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
         for entity in drawable:
             entity.draw(screen)
         pygame.display.flip()
