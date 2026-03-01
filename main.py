@@ -4,6 +4,7 @@ from logger import log_state,log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 import sys
 
 def main():
@@ -25,9 +26,11 @@ if __name__ == "__main__":
     asteroids=pygame.sprite.Group()
     updatable=pygame.sprite.Group()
     drawable=pygame.sprite.Group()
-    AsteroidField.containers=(updatable)
+    shots=pygame.sprite.Group()
+    AsteroidField.containers=(updatable,)
     Player.containers=(updatable,drawable)
     Asteroid.containers=(asteroids,updatable,drawable)
+    Shot.containers=(shots,updatable,drawable)
     clock=pygame.time.Clock()
     dt=0
     asteroid_field=AsteroidField()
