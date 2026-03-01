@@ -57,7 +57,7 @@ if __name__ == "__main__":
             for shot in shots:
                 if asteroid.collide_with(shot):
                     log_event("asteroid_shot")
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
         for entity in drawable:
             entity.draw(screen)
