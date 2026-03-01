@@ -20,11 +20,14 @@ def main():
 if __name__ == "__main__":
     pygame.init()
     main()
+    updatable=pygame.sprite.Group()
+    drawable=pygame.sprite.Group()
+    Player.containers=(updatable,drawable)
     clock=pygame.time.Clock()
     dt=0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)    
-    player.draw(screen)
+    
     while True:
        
         
@@ -33,9 +36,13 @@ if __name__ == "__main__":
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
+        dt=clock.tick(60) / 1000.0 
         screen.fill((0, 0, 0)) 
-        player.draw(screen)  
+        for entity in updatable:
+            entity.update(dt)
+        for entity in drawable:
+            entity.draw(screen)
         pygame.display.flip()
-        dt=clock.tick(60) / 1000.0  # Convert milliseconds to seconds
+         # Convert milliseconds to seconds
         
         
