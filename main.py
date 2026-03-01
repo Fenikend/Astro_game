@@ -1,9 +1,10 @@
 import pygame 
 from constants import *
-from logger import log_state
+from logger import log_state,log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+import sys
 
 def main():
     
@@ -45,6 +46,11 @@ if __name__ == "__main__":
         screen.fill((0, 0, 0)) 
         for entity in updatable:
             entity.update(dt)
+        for asteroid in asteroids:
+            if asteroid.collide_with(player):
+                log_event("player_hit")
+                print("Game_over")
+                sys.exit()
         for entity in drawable:
             entity.draw(screen)
         pygame.display.flip()
